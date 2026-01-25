@@ -702,17 +702,17 @@
                     <img src="src/dwayne.png" alt="McDwayne A. Sarmiento">
                 </div>
                 <h4>McDwayne A. Sarmiento</h4>
-                <div class="team-role">Arduino Developer & Engineer</div>
+                <div class="team-role">Arduino Engineer & Mobile Developer</div>
             </div>
             <div class="team-card">
                 <div class="team-avatar">KR</div>
                 <h4>Kate Ann S. Recalde</h4>
-                <div class="team-role">Pancit Canton Destroyer</div>
+                <div class="team-role">Mobile App Assistant</div>
             </div>
             <div class="team-card">
                 <div class="team-avatar">GJ</div>
                 <h4>Gabriel Franz A. Juntilla</h4>
-                <div class="team-role">Pancit Canton Lover</div>
+                <div class="team-role">Documentation</div>
             </div>
         </div>
     </div>
@@ -797,6 +797,30 @@
         lcd.position.set(0, 1.5, 1.06);
         deviceGroup.add(lcd);
 
+        // Add text to LCD using canvas texture
+        const canvas = document.createElement('canvas');
+        canvas.width = 512;
+        canvas.height = 128;
+        const ctx = canvas.getContext('2d');
+        
+        // Background
+        ctx.fillStyle = '#1a1a2e';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        
+        // Text
+        ctx.fillStyle = '#06b6d4';
+        ctx.font = 'bold 60px Inter, Arial';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('CAPA.ble', canvas.width / 2, canvas.height / 2);
+        
+        const texture = new THREE.CanvasTexture(canvas);
+        const textMat = new THREE.MeshBasicMaterial({ map: texture });
+        const textGeo = new THREE.PlaneGeometry(2.5, 0.6);
+        const textMesh = new THREE.Mesh(textGeo, textMat);
+        textMesh.position.set(0, 1.5, 1.08);
+        deviceGroup.add(textMesh);
+
         const pins = [];
         const pinGeo = new THREE.CylinderGeometry(0.12, 0.12, 0.3, 16);
         
@@ -834,7 +858,6 @@
         const minZoom = 3;
         const maxZoom = 10;
 
-        // Mouse events
         container.addEventListener('mousedown', (e) => {
             isDragging = true;
             previousMousePosition = { x: e.clientX, y: e.clientY };
@@ -852,7 +875,6 @@
             }
         });
 
-        // Mouse wheel zoom
         container.addEventListener('wheel', (e) => {
             e.preventDefault();
             currentZoom += e.deltaY * 0.01;
@@ -860,7 +882,6 @@
             camera.position.z = currentZoom;
         }, { passive: false });
 
-        // Touch events for mobile
         let touchStartDistance = 0;
         let touchStartZoom = currentZoom;
 
