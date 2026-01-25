@@ -438,6 +438,12 @@
             transition: all 0.3s;
             overflow: hidden;
             background: var(--surface);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 2rem;
+            color: var(--text-muted);
         }
 
         .team-avatar img {
@@ -818,7 +824,9 @@
         const textMat = new THREE.MeshBasicMaterial({ map: texture });
         const textGeo = new THREE.PlaneGeometry(2.5, 0.6);
         const textMesh = new THREE.Mesh(textGeo, textMat);
-        textMesh.position.set(0, 1.5, 1.08);
+        
+        // FIX: Moved text z-position from 1.08 to 1.1 to be in front of the screen
+        textMesh.position.set(0, 1.5, 1.1);
         deviceGroup.add(textMesh);
 
         const pins = [];
