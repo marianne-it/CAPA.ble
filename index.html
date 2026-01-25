@@ -430,27 +430,27 @@
         }
 
         .team-avatar {
-            width: 100px;
-            height: 100px;
+            width: 120px;
+            height: 120px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #333, #111);
             margin: 0 auto 1rem auto;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2rem;
-            border: 2px solid var(--border);
+            border: 3px solid var(--border);
             transition: all 0.3s;
+            overflow: hidden;
+            background: var(--surface);
         }
 
-        [data-theme="light"] .team-avatar {
-            background: linear-gradient(135deg, #e2e8f0, #cbd5e1);
-            color: var(--text-main);
+        .team-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
         }
 
         .team-card:hover .team-avatar {
             transform: scale(1.1);
             border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(79, 70, 229, 0.4);
         }
 
         .team-role {
@@ -684,27 +684,37 @@
         </div>
         <div class="team-grid">
             <div class="team-card">
-                <div class="team-avatar">MA</div>
+                <div class="team-avatar">
+                    <img src="src/mari.png" alt="Marianne Benilde E. Afurong">
+                </div>
                 <h4>Marianne Benilde E. Afurong</h4>
                 <div class="team-role">Project Manager & QA Tester</div>
             </div>
             <div class="team-card">
-                <div class="team-avatar">MP</div>
+                <div class="team-avatar">
+                    <img src="src/moree.png" alt="Moreeana Victoria Pingol">
+                </div>
                 <h4>Moreeana Victoria Pingol</h4>
                 <div class="team-role">Design Architect</div>
             </div>
             <div class="team-card">
-                <div class="team-avatar">MS</div>
+                <div class="team-avatar">
+                    <img src="path/to/mcdwayne-photo.jpg" alt="McDwayne A. Sarmiento">
+                </div>
                 <h4>McDwayne A. Sarmiento</h4>
                 <div class="team-role">Arduino Developer & Engineer</div>
             </div>
             <div class="team-card">
-                <div class="team-avatar">KR</div>
+                <div class="team-avatar">
+                    <img src="path/to/kate-photo.jpg" alt="Kate Ann S. Recalde">
+                </div>
                 <h4>Kate Ann S. Recalde</h4>
                 <div class="team-role">Pancit Canton Destroyer</div>
             </div>
              <div class="team-card">
-                <div class="team-avatar">GJ</div>
+                <div class="team-avatar">
+                    <img src="path/to/gabriel-photo.jpg" alt="Gabriel Franz A. Juntilla">
+                </div>
                 <h4>Gabriel Franz A. Juntilla</h4>
                 <div class="team-role">Pancit Canton Lover</div>
             </div>
